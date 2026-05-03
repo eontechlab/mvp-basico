@@ -1,0 +1,118 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>MVP Entrega de Conta</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .codigo {
+      font-size: 32px;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #22c55e;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Resgatar Conta</h2>
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <input type="text" id="chave" placeholder="Digite sua chave">
+    <button onclick="resgatar()">Resgatar</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+    <p><b>Email:</b> conta@email.com</p>
+    <p><b>Senha:</b> 123456</p>
+    <button onclick="loguei()">Já loguei</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden">
+    <p>Buscando código no e-mail...</p>
+    <div class="codigo" id="codigo">...</div>
+  </div>
+
+</div>
+
+<script>
+  function resgatar() {
+    const chave = document.getElementById("chave").value;
+
+    if (chave === "testechave") {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    } else {
+      alert("Chave inválida");
+    }
+  }
+
+  function loguei() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+
+    // simula tempo de buscar email
+    setTimeout(() => {
+      const codigo = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("codigo").innerText = codigo;
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
+```
